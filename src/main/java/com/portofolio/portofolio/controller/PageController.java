@@ -25,7 +25,14 @@ public class PageController {
         this.projectService = projectService;
     }
 
-    @GetMapping("/")
+    @GetMapping({
+        "/",
+        "/pendidikan",
+        "/keahlian",
+        "/projects",
+        "/organisasi",
+        "/kontak"
+    })
     public String home(Model model) {
 
         model.addAttribute("profile",

@@ -16,19 +16,19 @@ public class ProjectService {
 
     public ProjectService() {
         addProject(new Project(null,
-                "Website Portofolio",
-                "Website untuk menampilkan profil pribadi.",
+                "Website Portofolio Pribadi",
+                "Website untuk menampilkan profil, pendidikan, keahlian, organisasi, dan proyek pribadi.",
                 "Java, Spring Boot, HTML, CSS"));
 
         addProject(new Project(null,
-                "Sistem Informasi Akademik",
-                "Aplikasi untuk mengelola informasi akademik.",
-                "Java, HTML, CSS"));
+                "Panen Terbuka",
+                "Desain UI/UX untuk sistem pencatatan dan monitoring hasil panen kelapa sawit.",
+                "Figma, UI/UX Design, Prototyping"));
 
         addProject(new Project(null,
-                "Aplikasi Pengelolaan Data",
-                "Aplikasi untuk mengelola data sederhana.",
-                "Java, Maven"));
+                "Sistem Informasi Manajemen Seragam (SIMASERA)",
+                "Sistem informasi untuk mengelola data, stok, dan pengambilan seragam mahasiswa.",
+                "PHP, HTML, CSS, UI/UX Design"));
     }
 
     public List<Project> getAllProjects() {

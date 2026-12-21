@@ -62,22 +62,22 @@ public class ApiController {
         return ResponseEntity.ok(project);
     }
 
-    @PostMapping("/projects")
-    public ResponseEntity<Project> addProject(
-            @RequestBody Project project) {
+       @PostMapping("/projects")
+public ResponseEntity<Project> addProject(
+        @RequestBody Project project) {
 
-        if (project.getJudul() == null || project.getJudul().isBlank()
-                || project.getDeskripsi() == null || project.getDeskripsi().isBlank()
-                || project.getTeknologi() == null || project.getTeknologi().isBlank()) {
+    if (project.getJudul() == null || project.getJudul().isBlank()
+            || project.getDeskripsi() == null || project.getDeskripsi().isBlank()
+            || project.getTeknologi() == null || project.getTeknologi().isBlank()) {
 
-            return ResponseEntity.badRequest().build();
-        }
-
-        Project savedProject = projectService.addProject(project);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(savedProject);
+        return ResponseEntity.badRequest().build();
     }
+
+    Project savedProject = projectService.addProject(project);
+
+    return ResponseEntity.status(HttpStatus.CREATED)
+            .body(savedProject);
+}
 
     @PutMapping("/projects/{id}")
     public ResponseEntity<Project> updateProject(
