@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo" data-page-link="home">My<span>Portfolio.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <button class="nav-link active" data-page-link="home">Beranda</button>
+            <button class="nav-link" data-page-link="education">Pendidikan</button>
+            <button class="nav-link" data-page-link="skills">Keahlian</button>
+            <button class="nav-link" data-page-link="projects">Proyek</button>
+            <button class="nav-link" data-page-link="organization">Organisasi</button>
+            <button class="nav-link" data-page-link="contact">Kontak</button>
+        </nav>
+    </div>
+</header>
+
+<main class="main-container">
+
+    <!-- BERANDA -->
+    <section class="page active" id="page-home">
+        <div class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">HALO, SELAMAT DATANG!</p>
+
+                <h1>Hai, Saya <span th:text="${profile.nama}">Nama Saya</span></h1>
+
+                <h2>Mahasiswa Teknologi Rekayasa Perangkat Lunak</h2>
+
+                <p>
+                    Mahasiswa Teknologi Rekayasa Perangkat Lunak (TRPL)
+                    yang memiliki ketertarikan pada bidang pengembangan
+                    perangkat lunak, desain UI/UX, dan teknologi informasi.
+                </p>
+
+                <p>
+                    Selain memiliki ketertarikan di bidang teknologi,
+                    saya juga aktif dalam kegiatan organisasi, bekerja
+                    sama dalam tim, serta mengembangkan kemampuan
+                    komunikasi dan kreativitas.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" data-page-link="projects">
+                        Lihat Proyek
+                    </button>
+                    <button class="btn btn-secondary" data-page-link="contact">
+                        Hubungi Saya
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="photo-frame">
+                    <img th:if="${profile.foto != null and !#strings.isEmpty(profile.foto)}"
+                         th:src="${profile.foto}"
+                         alt="Foto profil">
+
+                    <div th:if="${profile.foto == null or #strings.isEmpty(profile.foto)}"
+                         class="photo-placeholder">
+                        Foto Profil
+                    </div>
+                </div>
+                <div class="photo-decoration"></div>
+            </div>
+        </div>
+
+        <div class="quick-info">
+            <div class="info-card">
+                <span class="info-icon">🎓</span>
+                <div>
+                    <h3>Pendidikan</h3>
+                    <p>Politeknik Kelapa Sawit Citra Widya Edukasi</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon">💻</span>
+                <div>
+                    <h3>Bidang Minat</h3>
+                    <p>Software Development dan UI/UX Design</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon">🌱</span>
+                <div>
+                    <h3>Pengembangan Diri</h3>
+                    <p>Organisasi, kreativitas, dan kerja sama tim</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section class="page" id="page-education">
+        <div class="section-heading">
+            <p class="eyebrow">RIWAYAT AKADEMIK</p>
+            <h1>Pendidikan</h1>
+            <p>Perjalanan pendidikan dan proses belajar saya.</p>
+        </div>
+
+        <div class="education-card">
+            <div class="education-icon">🎓</div>
+            <div>
+                <span class="tag">Perguruan Tinggi</span>
+                <h2>Politeknik Kelapa Sawit Citra Widya Edukasi</h2>
+                <h3>Teknologi Rekayasa Perangkat Lunak (TRPL)</h3>
+                <p>
+                    Mempelajari dasar pengembangan perangkat lunak,
+                    perancangan sistem informasi, pemrograman,
+                    basis data, dan teknologi informasi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section class="page" id="page-skills">
+        <div class="section-heading">
+            <p class="eyebrow">KEMAMPUAN SAYA</p>
+            <h1>Keahlian</h1>
+            <p>Kemampuan yang terus saya pelajari dan kembangkan.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h2>Design Skills</h2>
+                <span class="skill-level">Menengah</span>
+                <div class="skill-tags">
+                    <span>UI/UX Design</span>
+                    <span>Figma</span>
+                    <span>Prototyping</span>
+                    <span>Dashboard Design</span>
+                    <span>Psikologi Warna</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h2>Technical Skills</h2>
+                <span class="skill-level">Dasar</span>
+                <div class="skill-tags">
+                    <span>Java</span>
+                    <span>Database</span>
+                    <span>Analisis Sistem</span>
+                    <span>Perancangan Sistem</span>
+                    <span>Konfigurasi Jaringan</span>
+                    <span>Microsoft Word</span>
+                    <span>Microsoft Excel</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🌷</div>
+                <h2>Soft Skills</h2>
+                <span class="skill-level">Baik</span>
+                <div class="skill-tags">
+                    <span>Teamwork</span>
+                    <span>Communication</span>
+                    <span>Creative Thinking</span>
+                    <span>Problem Solving</span>
+                    <span>Event Planning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAFTAR PROYEK -->
+    <section class="page" id="page-projects">
+        <div class="section-heading">
+            <p class="eyebrow">HASIL KARYA</p>
+            <h1>Proyek Saya</h1>
+            <p>Pilih salah satu proyek untuk melihat informasi lebih lanjut.</p>
+        </div>
+
+        <div class="project-grid">
+
+            <button class="project-card" data-project="portfolio">
+                <div class="project-visual project-pink">
+                    <span>💻</span>
+                </div>
+                <div class="project-content">
+                    <span class="tag">Web Development</span>
+                    <h2>Website Portofolio Pribadi</h2>
+                    <p>Pengembangan website portofolio menggunakan Java Spring Boot.</p>
+                    <span class="project-more">Lihat Detail →</span>
+                </div>
+            </button>
+
+            <button class="project-card" data-project="panen">
+                <div class="project-visual project-green">
+                    <span>🌴</span>
+                </div>
+                <div class="project-content">
+                    <span class="tag">UI/UX Design</span>
+                    <h2>Panen Terbuka</h2>
+                    <p>Perancangan antarmuka aplikasi pencatatan hasil panen kelapa sawit.</p>
+                    <span class="project-more">Lihat Detail →</span>
+                </div>
+            </button>
+
+            <button class="project-card" data-project="simasera">
+                <div class="project-visual project-beige">
+                    <span>👕</span>
+                </div>
+                <div class="project-content">
+                    <span class="tag">Web Development</span>
+                    <h2>Sistem Informasi Manajemen Seragam (SIMASERA)</h2>
+                    <p>Sistem untuk pendataan seragam, pengelolaan stok, dan pencatatan pengambilan almamater.</p>
+                    <span class="project-more">Lihat Detail →</span>
+                </div>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- DETAIL PROYEK -->
+    <section class="page" id="page-project-detail">
+        <button class="back-button" data-page-link="projects">← Kembali ke Proyek</button>
+
+        <div class="detail-header">
+            <p class="eyebrow" id="detail-label">DETAIL PROYEK</p>
+            <h1 id="detail-title">Nama Proyek</h1>
+            <p id="detail-description"></p>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-card">
+                <h2>Peran dan Kontribusi</h2>
+                <p id="detail-role"></p>
+            </div>
+
+            <div class="detail-card">
+                <h2>Tools dan Teknologi</h2>
+                <div class="skill-tags" id="detail-tools"></div>
+            </div>
+        </div>
+
+        <div class="documentation-section">
+            <h2>Dokumentasi Proyek</h2>
+            <p>Dokumentasi ditampilkan sesuai proyek yang dipilih.</p>
+            <div class="documentation-grid" id="detail-images"></div>
+        </div>
+    </section>
+
+    <!-- ORGANISASI -->
+    <section class="page" id="page-organization">
+        <div class="section-heading">
+            <p class="eyebrow">PENGALAMAN NONAKADEMIK</p>
+            <h1>Organisasi dan Kegiatan</h1>
+            <p>Pengalaman dalam berorganisasi, bekerja sama, dan mengikuti kegiatan.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="timeline-card">
+                    <span class="tag">Organisasi</span>
+                    <h2>Himpunan Mahasiswa TRPL (HIMATRPLCWE)</h2>
+                    <p>Terlibat dalam kegiatan organisasi dan perencanaan program kerja mahasiswa.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="timeline-card">
+                    <span class="tag">Kegiatan Mahasiswa</span>
+                    <h2>Matrikulasi TRPL 2026</h2>
+                    <p>Terlibat dalam kegiatan pengenalan mahasiswa baru dengan tema "Syntax of Success".</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="timeline-card">
+                    <span class="tag">Public Relations</span>
+                    <h2>Divisi Public Relations</h2>
+                    <p>Terlibat dalam ide program studi banding, talkshow, dan pengabdian masyarakat.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="timeline-card">
+                    <span class="tag">Perencanaan Kegiatan</span>
+                    <h2>Perencanaan Program dan Acara</h2>
+                    <p>Mengembangkan konsep acara, publikasi, dan komunikasi kegiatan.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="timeline-card">
+                    <span class="tag">Pengabdian Masyarakat</span>
+                    <h2>GEPIDA</h2>
+                    <p>Terlibat dalam divisi acara inovasi pada kegiatan Grand Expedition dan Pelayanan untuk Desa.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="page" id="page-contact">
+        <div class="section-heading">
+            <p class="eyebrow">HUBUNGI SAYA</p>
+            <h1>Kontak</h1>
+            <p>Silakan hubungi saya melalui informasi berikut.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-information">
+                <div class="contact-card">
+                    <span>✉️</span>
+                    <div>
+                        <h3>Email</h3>
+                        <a href="mailto:miftasalsabilah2@gmail.com">
+                            miftasalsabilah2@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span>💻</span>
+                    <div>
+                        <h3>GitHub</h3>
+                        <a href="https://github.com/miftasalsabilah2-cmd"
+                           target="_blank" rel="noopener noreferrer">
+                            github.com/miftasalsabilah2-cmd
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <h2>Kirim Pesan</h2>
+
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Masukkan email" required>
+
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" name="pesan" rows="5"
+                          placeholder="Tuliskan pesan..." required></textarea>
+
+                <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                <p id="formMessage" class="form-message"></p>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 My Portfolio. Dibuat dengan semangat belajar dan berkembang.</p>
+</footer>
+
+<script>
+    // DATA DETAIL PROYEK DAN DOKUMENTASI MASING-MASING
+    const projectDetails = {
+        portfolio: {
+            label: "WEB DEVELOPMENT",
+            title: "Website Portofolio Pribadi",
+            description: "Website portofolio pribadi yang sedang dalam tahap pengembangan untuk menampilkan profil, pendidikan, keahlian, pengalaman organisasi, dan hasil proyek.",
+            role: "Mengembangkan website portofolio pribadi, menyusun tampilan halaman, dan mempelajari penerapan Java Spring Boot dalam pengembangan web.",
+            tools: ["Java", "Spring Boot", "HTML", "CSS", "JavaScript", "Thymeleaf", "VS Code"],
+            images: [
+                { src: "/images/portfolio-website.png", caption: "Tampilan Website Portofolio", alt: "Tampilan halaman website portofolio" },
+                { src: "/images/portfolio-coding.png", caption: "Proses Pengembangan Website", alt: "Proses coding website portofolio" }
+            ]
+        },
+        panen: {
+            label: "UI/UX DESIGN",
+            title: "Panen Terbuka",
+            description: "Perancangan konsep aplikasi untuk membantu petani kelapa sawit dalam melakukan pencatatan hasil panen.",
+            role: "Merancang desain antarmuka menggunakan Figma, menyusun fitur pencatatan hasil panen, dan mengembangkan prototype aplikasi.",
+            tools: ["Figma", "UI Design", "UX Design", "Prototyping"],
+            images: [
+                { src: "/images/panen-terbuka.jpeg", caption: "Desain Cover, Login, dan Dashboard", alt: "Desain cover, login, dan dashboard Panen Terbuka" },
+                { src: "/images/panen-terbuka.png", caption: "Desain Detail Hasil Panen", alt: "Desain detail hasil panen Panen Terbuka" }
+            ]
+        },
+        simasera: {
+            label: "WEB DEVELOPMENT",
+            title: "Sistem Informasi Manajemen Seragam (SIMASERA)",
+            description: "Sistem informasi berbasis web yang dikembangkan bersama tim untuk membantu pendataan seragam, pengelolaan stok seragam, dan pencatatan pengambilan almamater mahasiswa.",
+            role: "Berkontribusi dalam tim pada bagian desain antarmuka pengguna (UI) dan pengujian (testing) sistem.",
+            tools: ["PHP", "HTML", "CSS", "UI Design", "Testing"],
+            images: [
+                { src: "/images/Dashboard Simasera.jpeg", caption: "Tampilan Dashboard SIMASERA", alt: "Dashboard Sistem Informasi Manajemen Seragam" },
+                { src: "/images/Kelompok Simasera.jpeg", caption: "Dokumentasi Pengerjaan Bersama Tim", alt: "Dokumentasi tim proyek SIMASERA" }
+            ]
+        }
+    };
+
+    // PINDAH HALAMAN TANPA RELOAD
+    function showPage(pageName) {
+        document.querySelectorAll(".page").forEach(page => {
+            page.classList.remove("active");
+        });
+
+        const targetPage = document.getElementById("page-" + pageName);
+
+        if (targetPage) {
+            targetPage.classList.add("active");
+        }
+
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.dataset.pageLink === pageName
+            );
+        });
+
+        document.getElementById("navMenu").classList.remove("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // TOMBOL NAVIGASI
+    document.querySelectorAll("[data-page-link]").forEach(button => {
+        button.addEventListener("click", function () {
+            showPage(this.dataset.pageLink);
+        });
+    });
+
+    // BUKA DETAIL PROYEK
+    document.querySelectorAll("[data-project]").forEach(card => {
+        card.addEventListener("click", function () {
+            const project = projectDetails[this.dataset.project];
+
+            if (!project) return;
+
+            document.getElementById("detail-label").textContent = project.label;
+            document.getElementById("detail-title").textContent = project.title;
+            document.getElementById("detail-description").textContent = project.description;
+            document.getElementById("detail-role").textContent = project.role;
+
+            const toolsContainer = document.getElementById("detail-tools");
+            toolsContainer.innerHTML = "";
+
+            project.tools.forEach(tool => {
+                const tag = document.createElement("span");
+                tag.textContent = tool;
+                toolsContainer.appendChild(tag);
+            });
+
+            // Kosongkan dokumentasi lama, lalu tampilkan foto proyek terpilih.
+            const imagesContainer = document.getElementById("detail-images");
+            imagesContainer.innerHTML = "";
+
+            project.images.forEach(photo => {
+                const photoCard = document.createElement("div");
+                photoCard.className = "documentation-photo";
+
+                const image = document.createElement("img");
+                image.src = photo.src;
+                image.alt = photo.alt;
+                image.loading = "lazy";
+
+                const caption = document.createElement("p");
+                caption.textContent = photo.caption;
+
+                photoCard.appendChild(image);
+                photoCard.appendChild(caption);
+                imagesContainer.appendChild(photoCard);
+            });
+
+            showPage("project-detail");
+        });
+    });
+
+    // MENU MOBILE
+    document.getElementById("menuToggle").addEventListener("click", function () {
+        document.getElementById("navMenu").classList.toggle("show");
+    });
+
+    // FORM KONTAK
+    document.getElementById("contactForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const message = document.getElementById("formMessage");
+        const formData = new FormData(this);
+
+        message.textContent = "Mengirim pesan...";
+
+        try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error("Pesan belum berhasil dikirim.");
+            }
+
+            message.textContent = "Pesan berhasil dikirim!";
+            this.reset();
+
+        } catch (error) {
+            message.textContent = "Pesan gagal dikirim. Silakan coba lagi.";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -13,11 +13,15 @@ public class ContactService {
     private final List<ContactMessage> messages = new ArrayList<>();
 
     public ContactMessage saveMessage(ContactMessage message) {
-        messages.add(message);
-        return message;
-    }
+    messages.add(message);
 
-    public List<ContactMessage> getAllMessages() {
-        return messages;
-    }
+    System.out.println("===== PESAN BARU MASUK =====");
+    System.out.println("Nama  : " + message.getNama());
+    System.out.println("Email : " + message.getEmail());
+    System.out.println("Pesan : " + message.getPesan());
+    System.out.println("Total pesan masuk: " + messages.size());
+    System.out.println("============================");
+
+    return message;
+}
 }

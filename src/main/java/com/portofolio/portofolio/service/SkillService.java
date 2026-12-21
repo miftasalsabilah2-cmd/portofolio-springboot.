@@ -13,11 +13,25 @@ public class SkillService {
     public List<Skill> getAllSkills() {
         List<Skill> skills = new ArrayList<>();
 
-        skills.add(new Skill("Java", "Menengah"));
-        skills.add(new Skill("HTML", "Menengah"));
-        skills.add(new Skill("CSS", "Menengah"));
-        skills.add(new Skill("Spring Boot", "Dasar"));
-        skills.add(new Skill("Microsoft Office", "Menengah"));
+        // A. Design Skills - Menengah
+        skills.add(new Skill("UI/UX Design", "Menengah", "Design Skills"));
+        skills.add(new Skill("Prototyping menggunakan Figma", "Menengah", "Design Skills"));
+        skills.add(new Skill("Dashboard Design", "Menengah", "Design Skills"));
+        skills.add(new Skill("Pemahaman dasar psikologi warna", "Menengah", "Design Skills"));
+
+        // B. Technical Skills - Dasar
+        skills.add(new Skill("Dasar pemrograman Java", "Dasar", "Technical Skills"));
+        skills.add(new Skill("Dasar database", "Dasar", "Technical Skills"));
+        skills.add(new Skill("Analisis dan perancangan sistem informasi", "Dasar", "Technical Skills"));
+        skills.add(new Skill("Dasar konfigurasi jaringan komputer", "Dasar", "Technical Skills"));
+        skills.add(new Skill("Microsoft Word dan Excel", "Dasar", "Technical Skills"));
+
+        // C. Soft Skills - Baik
+        skills.add(new Skill("Teamwork", "Baik", "Soft Skills"));
+        skills.add(new Skill("Communication", "Baik", "Soft Skills"));
+        skills.add(new Skill("Creative Thinking", "Baik", "Soft Skills"));
+        skills.add(new Skill("Problem Solving", "Baik", "Soft Skills"));
+        skills.add(new Skill("Event Planning", "Baik", "Soft Skills"));
 
         return skills;
     }
